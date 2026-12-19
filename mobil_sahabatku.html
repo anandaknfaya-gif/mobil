@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#fff4c9" />
+<title>Mobil Sahabatku — Ayo Mengenal Mobil!</title>
+<style>
+  :root{
+    --ink:#17324d;--muted:#60758a;--cream:#fff9e9;--yellow:#ffd34e;--orange:#ff9254;
+    --blue:#80d8ed;--deep:#226b91;--mint:#b9ebd2;--pink:#ffd0d5;--white:#fff;
+    --shadow:0 14px 32px rgba(38,76,101,.10);--radius:26px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  button{font:inherit;cursor:pointer}
+  a{color:inherit;text-decoration:none}
+  .topbar{position:sticky;top:0;z-index:20;background:rgba(255,249,233,.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,50,77,.08)}
+  .nav{max-width:1120px;margin:auto;padding:13px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:1000;letter-spacing:.2px;font-size:1.08rem}
+  .brand-mark{width:40px;height:40px;border-radius:14px;background:var(--yellow);display:grid;place-items:center;font-size:23px;box-shadow:0 4px 0 #efb934}
+  .navlinks{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .navlinks a{padding:9px 13px;border-radius:999px;color:#466075;font-weight:800;font-size:.9rem}
+  .navlinks a:hover{background:#fff0bd;color:var(--ink)}
+  .nav-cta{background:var(--deep)!important;color:white!important;padding:10px 17px!important}
+  .menu-btn{display:none;background:white;border:0;border-radius:12px;padding:9px 12px;color:var(--ink);font-weight:900}
+  .hero{overflow:hidden;position:relative;background:linear-gradient(135deg,#fff0b4 0%,#ffe3bd 52%,#d9f4fa 100%);}
+  .hero-inner{max-width:1120px;min-height:570px;margin:auto;padding:78px 22px 60px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:24px;position:relative}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.72);padding:8px 14px;border-radius:999px;font-weight:900;color:#8a6420;font-size:.82rem;letter-spacing:.4px}
+  h1{font-size:clamp(2.8rem,6vw,5.3rem);line-height:.99;letter-spacing:-3px;margin:19px 0 18px;font-weight:1000}
+  h1 span{color:#e77c43}
+  .hero-copy p{font-size:1.12rem;color:#4d6578;max-width:490px;margin:0 0 27px}
+  .btn{display:inline-flex;align-items:center;gap:9px;border:0;padding:14px 21px;border-radius:16px;background:var(--deep);color:white;font-weight:950;box-shadow:0 6px 0 #174f6c;transition:.18s transform,.18s box-shadow}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 0 #174f6c}
+  .btn.secondary{background:#fff;color:var(--ink);box-shadow:0 6px 0 #e7dcae;margin-left:8px}
+  .hero-art{position:relative;min-height:355px;display:grid;place-items:center}
+  .sun{position:absolute;width:100px;height:100px;border-radius:50%;background:#ffcf54;top:10px;right:46px;box-shadow:0 0 0 14px rgba(255,207,84,.22)}
+  .cloud{position:absolute;width:94px;height:30px;background:#fff;border-radius:30px;top:76px;left:0;opacity:.9}
+  .cloud:before,.cloud:after{content:"";position:absolute;background:#fff;border-radius:50%;bottom:8px;width:40px;height:40px;left:15px}
+  .cloud:after{left:43px;width:31px;height:31px;bottom:5px}
+  .hero-car{position:relative;z-index:2;width:min(100%,540px);filter:drop-shadow(0 19px 10px rgba(48,77,92,.14));animation:float 4s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+  .road{position:absolute;bottom:14px;left:-30px;right:-30px;height:72px;background:#536a78;border-radius:20px;transform:rotate(-3deg)}
+  .road:after{content:"";position:absolute;left:0;right:0;top:34px;border-top:5px dashed #fff5c9}
+  .spark{position:absolute;font-size:28px;z-index:3}.spark.one{left:28px;top:130px}.spark.two{right:18px;bottom:80px}.spark.three{right:48%;top:28px;font-size:20px}
+  .section{max-width:1120px;margin:auto;padding:76px 22px}
+  .section-head{text-align:center;max-width:650px;margin:0 auto 34px}
+  .kicker{font-size:.8rem;text-transform:uppercase;letter-spacing:1.8px;font-weight:1000;color:#df8547}
+  h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-1px;margin:8px 0 12px}
+  .section-head p{color:var(--muted);margin:0;font-size:1.02rem}
+  .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .learn-card{background:white;border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);border:1px solid rgba(23,50,77,.05);transition:.2s transform}
+  .learn-card:hover{transform:translateY(-5px)}
+  .card-icon{height:82px;width:82px;display:grid;place-items:center;border-radius:24px;font-size:42px;margin-bottom:16px}
+  .learn-card:nth-child(1) .card-icon{background:#fff0b7}.learn-card:nth-child(2) .card-icon{background:#d9f4fa}.learn-card:nth-child(3) .card-icon{background:#dff5e7}
+  .learn-card h3{margin:0 0 7px;font-size:1.22rem}.learn-card p{margin:0;color:var(--muted);font-size:.95rem}
+  .parts-section{background:#e9f8fb}
+  .parts-layout{max-width:1120px;margin:auto;padding:70px 22px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .parts-visual{background:white;border-radius:32px;padding:24px;box-shadow:var(--shadow);position:relative}
+  .parts-visual svg{width:100%;height:auto;display:block}
+  .parts-caption{text-align:center;color:var(--muted);font-size:.83rem;margin-top:8px}
+  .parts-copy h2{margin-top:8px}.parts-copy>p{color:var(--muted)}
+  .part-buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+  .part-btn{background:#fff;border:2px solid transparent;border-radius:15px;padding:12px;text-align:left;font-weight:900;color:var(--ink);box-shadow:0 4px 10px rgba(30,75,95,.05)}
+  .part-btn:hover,.part-btn.active{border-color:#5bbbd3;background:#f5fdff}
+  .part-btn span{font-size:1.35rem;margin-right:7px;vertical-align:middle}
+  .part-info{margin-top:15px;min-height:94px;background:#fff4d0;border-radius:18px;padding:16px 18px;color:#5e512c}
+  .part-info strong{display:block;color:var(--ink);margin-bottom:3px}
+  .types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .type-card{background:white;border-radius:25px;overflow:hidden;box-shadow:var(--shadow);border:1px solid rgba(23,50,77,.05)}
+  .type-art{height:165px;display:grid;place-items:center;position:relative}
+  .type-card:nth-child(1) .type-art{background:#ffedb1}.type-card:nth-child(2) .type-art{background:#d9f4fa}.type-card:nth-child(3) .type-art{background:#dff4e5}
+  .type-art svg{width:90%;max-width:280px;height:145px}
+  .type-text{padding:20px 22px 23px}.type-text h3{margin:0 0 6px}.type-text p{margin:0;color:var(--muted);font-size:.93rem}
+  .safety{background:#fff1ed}
+  .safety-inner{max-width:1120px;margin:auto;padding:70px 22px}
+  .safety-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .safety-item{background:white;padding:23px;border-radius:22px;box-shadow:0 10px 24px rgba(125,77,62,.07);text-align:center}
+  .safety-item .emoji{font-size:43px}.safety-item h3{margin:9px 0 5px}.safety-item p{margin:0;color:var(--muted);font-size:.92rem}
+  .quiz-wrap{max-width:780px;margin:auto;background:white;border-radius:30px;padding:30px;box-shadow:var(--shadow);border:1px solid rgba(23,50,77,.05)}
+  .quiz-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.quiz-tag{background:#fff0b7;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:950}.quiz-progress{height:9px;background:#edf2f4;border-radius:99px;overflow:hidden;margin-bottom:24px}.quiz-progress span{display:block;height:100%;width:0;background:#5cbfd5;transition:width .3s}
+  .question{font-size:1.35rem;font-weight:1000;margin:0 0 18px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px}.answer{border:2px solid #e7eef1;background:#fbfdfe;border-radius:15px;padding:14px;text-align:left;font-weight:850;color:var(--ink)}.answer:hover{border-color:#69c8dc;background:#f1fcff}.answer.correct{border-color:#59be88;background:#e8fff1}.answer.wrong{border-color:#ef8b78;background:#fff0ec}.quiz-feedback{min-height:26px;margin-top:14px;font-weight:850;color:var(--deep)}.quiz-next{margin-top:15px;display:none}.quiz-result{text-align:center;padding:15px 0}.quiz-result .big{font-size:3rem}.quiz-result h3{font-size:1.7rem;margin:5px 0}.quiz-result p{color:var(--muted)}
+  .footer{background:#17324d;color:#eaf6fb;text-align:center;padding:36px 20px}.footer strong{color:#ffd34e}.footer p{margin:7px 0 0;color:#bdd0dc;font-size:.9rem}
+  .backtop{position:fixed;right:19px;bottom:18px;width:46px;height:46px;border:0;border-radius:15px;background:var(--yellow);color:var(--ink);font-size:21px;font-weight:1000;box-shadow:0 5px 0 #e8b72e;z-index:15;display:none}
+  @media(max-width:800px){.hero-inner{grid-template-columns:1fr;padding-top:58px;text-align:center}.hero-copy p{margin-left:auto;margin-right:auto}.hero-art{min-height:280px}.hero-car{max-width:480px}.learn-grid,.types-grid{grid-template-columns:1fr 1fr}.parts-layout{grid-template-columns:1fr}.parts-copy{order:-1}.safety-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:560px){.nav{padding:10px 16px}.menu-btn{display:block}.navlinks{display:none;position:absolute;top:64px;left:12px;right:12px;background:white;padding:12px;border-radius:18px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.navlinks.open{display:flex}.navlinks a{text-align:center}.hero-inner{padding:54px 18px 48px;min-height:auto}h1{letter-spacing:-2px}.hero-copy p{font-size:1rem}.btn{padding:12px 16px}.hero-art{min-height:235px}.sun{width:70px;height:70px;right:20px}.section{padding:58px 17px}.learn-grid,.types-grid,.safety-grid{grid-template-columns:1fr}.learn-card{display:flex;gap:17px;align-items:center;padding:19px}.card-icon{flex:0 0 68px;width:68px;height:68px;font-size:34px;margin:0}.parts-layout,.safety-inner{padding:56px 17px}.part-buttons{grid-template-columns:1fr 1fr}.quiz-wrap{padding:21px 17px}.answers{grid-template-columns:1fr}.quiz-top{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <nav class="nav" aria-label="Navigasi utama">
+    <a class="brand" href="#beranda"><span class="brand-mark">🚗</span><span>RODA CERIA</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰ Menu</button>
+    <div class="navlinks" id="navLinks">
+      <a href="#kenalan">Kenalan</a><a href="#bagian">Bagian Mobil</a><a href="#jenis">Jenis Mobil</a><a href="#aman">Aman di Jalan</a><a class="nav-cta" href="#kuis">Main Kuis ✨</a>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="hero" id="beranda">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">🌤️ BELAJAR SAMBIL BERMAIN</div>
+      <h1>Mobil<br><span>Sahabatku!</span></h1>
+      <p>Hai, teman-teman! Yuk, mengenal mobil, bagian-bagiannya, dan cara berkendara dengan aman. Siap menjelajah?</p>
+      <a class="btn" href="#kenalan">Ayo Mulai! <span>➜</span></a>
+      <a class="btn secondary" href="#kuis">Coba Kuis</a>
+    </div>
+    <div class="hero-art" aria-label="Ilustrasi mobil kartun">
+      <div class="sun"></div><div class="cloud"></div><span class="spark one">✦</span><span class="spark two">✿</span><span class="spark three">✧</span>
+      <svg class="hero-car" viewBox="0 0 560 330" role="img" aria-label="Mobil merah lucu di jalan">
+        <ellipse cx="281" cy="281" rx="218" ry="19" fill="#6c8391" opacity=".2"/>
+        <path d="M84 204 L113 154 Q124 137 151 132 L215 116 Q238 75 286 75 L369 75 Q397 76 421 111 L459 164 L490 178 Q507 185 507 205 L507 234 Q507 250 489 250 L69 250 Q49 250 49 229 L49 219 Q49 205 62 202Z" fill="#ef6a54" stroke="#17324d" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M224 119 L285 87 L365 87 Q384 88 401 115 L426 151 L207 151Z" fill="#a9e7f3" stroke="#17324d" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M301 91 L301 150" stroke="#17324d" stroke-width="6"/>
+        <path d="M109 172 L450 172" stroke="#d94f42" stroke-width="7" opacity=".55"/>
+        <rect x="67" y="193" width="54" height="27" rx="12" fill="#ffe58b" stroke="#17324d" stroke-width="6"/>
+        <rect x="454" y="191" width="34" height="25" rx="9" fill="#ffe58b" stroke="#17324d" stroke-width="6"/>
+        <rect x="187" y="207" width="188" height="12" rx="6" fill="#d94f42" opacity=".65"/>
+        <circle cx="158" cy="245" r="43" fill="#25394a" stroke="#17324d" stroke-width="8"/><circle cx="158" cy="245" r="20" fill="#dce9ec" stroke="#17324d" stroke-width="6"/><circle cx="420" cy="245" r="43" fill="#25394a" stroke="#17324d" stroke-width="8"/><circle cx="420" cy="245" r="20" fill="#dce9ec" stroke="#17324d" stroke-width="6"/>
+        <path d="M257 190 Q268 171 288 181" fill="none" stroke="#17324d" stroke-width="6" stroke-linecap="round"/><circle cx="263" cy="178" r="5" fill="#17324d"/><circle cx="290" cy="178" r="5" fill="#17324d"/><path d="M267 196 Q279 208 294 194" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M176 132 L176 118 Q176 109 186 109 L198 109" stroke="#17324d" stroke-width="7" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="road"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kenalan">
+  <div class="section-head"><div class="kicker">HALO, TEMAN KECIL!</div><h2>Kenalan dengan mobil</h2><p>Mobil adalah kendaraan beroda empat yang membantu manusia bepergian dan membawa barang.</p></div>
+  <div class="learn-grid">
+    <article class="learn-card"><div class="card-icon">🧭</div><div><h3>Untuk bepergian</h3><p>Mobil membantu kita pergi ke sekolah, rumah saudara, atau berlibur bersama keluarga.</p></div></article>
+    <article class="learn-card"><div class="card-icon">👨‍👩‍👧‍👦</div><div><h3>Membawa penumpang</h3><p>Di dalam mobil, pengemudi dan penumpang duduk di kursi masing-masing.</p></div></article>
+    <article class="learn-card"><div class="card-icon">📦</div><div><h3>Membawa barang</h3><p>Ada mobil yang dibuat untuk mengangkut barang agar lebih mudah dipindahkan.</p></div></article>
+  </div>
+</section>
+
+<section class="parts-section" id="bagian">
+  <div class="parts-layout">
+    <div class="parts-visual">
+      <svg viewBox="0 0 600 330" role="img" aria-label="Gambar bagian-bagian mobil">
+        <ellipse cx="300" cy="274" rx="225" ry="14" fill="#9bb6c0" opacity=".25"/>
+        <path d="M91 211 L123 158 Q136 139 166 135 L226 121 Q252 84 292 84 L382 84 Q410 85 434 121 L468 172 L501 185 Q516 191 516 210 L516 239 Q516 253 499 253 L77 253 Q59 253 59 236 L59 226 Q59 214 74 211Z" fill="#ffd34e" stroke="#17324d" stroke-width="8" stroke-linejoin="round"/>
+        <path d="M235 125 L291 96 L380 96 Q398 96 414 123 L436 158 L216 158Z" fill="#a9e7f3" stroke="#17324d" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M326 99 L326 157" stroke="#17324d" stroke-width="6"/>
+        <rect x="70" y="196" width="55" height="28" rx="12" fill="#fff3bd" stroke="#17324d" stroke-width="6"/><rect x="471" y="195" width="34" height="26" rx="9" fill="#ff8b74" stroke="#17324d" stroke-width="6"/>
+        <circle cx="165" cy="247" r="39" fill="#263b4b" stroke="#17324d" stroke-width="7"/><circle cx="165" cy="247" r="18" fill="#e9f3f3" stroke="#17324d" stroke-width="6"/><circle cx="425" cy="247" r="39" fill="#263b4b" stroke="#17324d" stroke-width="7"/><circle cx="425" cy="247" r="18" fill="#e9f3f3" stroke="#17324d" stroke-width="6"/>
+        <path d="M275 191 Q298 177 319 191" fill="none" stroke="#17324d" stroke-width="5" stroke-linecap="round"/>
+        <path d="M159 57 L159 100 L184 136" fill="none" stroke="#e77c43" stroke-width="4" stroke-dasharray="6 6"/><circle cx="159" cy="51" r="17" fill="#e77c43"/><text x="159" y="57" text-anchor="middle" font-size="18" font-weight="bold" fill="white">1</text>
+        <path d="M485 74 L485 150 L493 192" fill="none" stroke="#4a9fbd" stroke-width="4" stroke-dasharray="6 6"/><circle cx="485" cy="57" r="17" fill="#4a9fbd"/><text x="485" y="63" text-anchor="middle" font-size="18" font-weight="bold" fill="white">2</text>
+        <path d="M90 287 L133 268 L152 252" fill="none" stroke="#4a9fbd" stroke-width="4" stroke-dasharray="6 6"/><circle cx="72" cy="294" r="17" fill="#4a9fbd"/><text x="72" y="300" text-anchor="middle" font-size="18" font-weight="bold" fill="white">3</text>
+        <path d="M363 45 L363 76 L368 96" fill="none" stroke="#63aa83" stroke-width="4" stroke-dasharray="6 6"/><circle cx="363" cy="28" r="17" fill="#63aa83"/><text x="363" y="34" text-anchor="middle" font-size="18" font-weight="bold" fill="white">4</text>
+      </svg>
+      <div class="parts-caption">Pilih tombol di samping untuk mengenal bagian mobil.</div>
+    </div>
+    <div class="parts-copy">
+      <div class="kicker">KENALI BAGIANNYA</div><h2>Mobil punya banyak bagian penting</h2><p>Setiap bagian memiliki tugas. Tekan salah satu nama bagian untuk mengetahui kegunaannya.</p>
+      <div class="part-buttons">
+        <button class="part-btn active" data-part="roda"><span>🛞</span>Roda</button>
+        <button class="part-btn" data-part="lampu"><span>💡</span>Lampu</button>
+        <button class="part-btn" data-part="kaca"><span>🪟</span>Kaca</button>
+        <button class="part-btn" data-part="setir"><span>⭕</span>Setir</button>
+      </div>
+      <div class="part-info" id="partInfo" aria-live="polite"><strong>🛞 Roda</strong>Roda membantu mobil bergerak dan berjalan di jalan.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="jenis">
+  <div class="section-head"><div class="kicker">BENTUKNYA BERAGAM</div><h2>Ada berbagai jenis mobil</h2><p>Setiap jenis mobil memiliki bentuk dan kegunaan yang berbeda.</p></div>
+  <div class="types-grid">
+    <article class="type-card"><div class="type-art"><svg viewBox="0 0 300 150" aria-label="Mobil sedan"><path d="M36 96 L57 65 Q64 56 86 54 L119 45 Q137 22 164 22 L204 22 Q222 23 237 50 L255 78 L273 84 Q281 88 281 99 L281 111 L23 111 L23 101Q23 96 36 96Z" fill="#ef6a54" stroke="#17324d" stroke-width="6"/><path d="M128 48 L164 29 L204 29 Q215 29 225 51Z" fill="#a9e7f3" stroke="#17324d" stroke-width="5"/><circle cx="80" cy="111" r="19" fill="#263b4b" stroke="#17324d" stroke-width="5"/><circle cx="225" cy="111" r="19" fill="#263b4b" stroke="#17324d" stroke-width="5"/></svg></div><div class="type-text"><h3>🚘 Mobil sedan</h3><p>Biasanya digunakan untuk bepergian bersama keluarga atau teman.</p></div></article>
+    <article class="type-card"><div class="type-art"><svg viewBox="0 0 300 150" aria-label="Mobil SUV"><path d="M35 94 L49 51 Q53 40 69 40 L199 40 Q216 40 227 59 L249 82 L272 88 Q282 92 282 103 L282 112 L22 112 L22 102Q22 95 35 94Z" fill="#4ab6cb" stroke="#17324d" stroke-width="6"/><path d="M74 46 L194 46 Q207 46 216 62 L229 80 L61 80Z" fill="#bdeefa" stroke="#17324d" stroke-width="5"/><circle cx="79" cy="112" r="20" fill="#263b4b" stroke="#17324d" stroke-width="5"/><circle cx="227" cy="112" r="20" fill="#263b4b" stroke="#17324d" stroke-width="5"/></svg></div><div class="type-text"><h3>🚙 Mobil SUV</h3><p>Memiliki badan yang cenderung tinggi dan ruang kabin yang lega.</p></div></article>
+    <article class="type-card"><div class="type-art"><svg viewBox="0 0 300 150" aria-label="Mobil pikap"><path d="M28 81 L129 81 L129 50 Q129 39 143 39 L197 39 Q214 39 225 58 L246 83 L274 90 Q282 93 282 104 L282 112 L20 112 L20 91Q20 81 28 81Z" fill="#70bd82" stroke="#17324d" stroke-width="6"/><path d="M144 45 L194 45 Q205 45 214 62 L226 80 L144 80Z" fill="#bdeefa" stroke="#17324d" stroke-width="5"/><path d="M30 65 L118 65 L118 88 L30 88Z" fill="#a6dcae" stroke="#17324d" stroke-width="5"/><circle cx="76" cy="112" r="20" fill="#263b4b" stroke="#17324d" stroke-width="5"/><circle cx="226" cy="112" r="20" fill="#263b4b" stroke="#17324d" stroke-width="5"/></svg></div><div class="type-text"><h3>🛻 Mobil pikap</h3><p>Memiliki bagian belakang terbuka untuk membawa berbagai barang.</p></div></article>
+  </div>
+</section>
+
+<section class="safety" id="aman">
+  <div class="safety-inner">
+    <div class="section-head"><div class="kicker">KESELAMATAN ITU PENTING</div><h2>Jadilah penumpang yang hebat!</h2><p>Saat naik mobil, kita perlu menjaga keselamatan diri dan orang lain.</p></div>
+    <div class="safety-grid">
+      <article class="safety-item"><div class="emoji">🪢</div><h3>Pakai sabuk pengaman</h3><p>Kenakan sabuk pengaman setiap kali duduk di mobil.</p></article>
+      <article class="safety-item"><div class="emoji">🪑</div><h3>Duduk dengan tertib</h3><p>Duduk di kursi dan jangan mengganggu pengemudi.</p></article>
+      <article class="safety-item"><div class="emoji">🚦</div><h3>Patuhi aturan lalu lintas</h3><p>Ikuti rambu dan lampu lalu lintas bersama orang dewasa.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="kuis">
+  <div class="section-head"><div class="kicker">WAKTUNYA BERMAIN!</div><h2>Kuis Roda Ceria</h2><p>Sudah siap? Jawab pertanyaan berikut untuk menguji pengetahuanmu.</p></div>
+  <div class="quiz-wrap" id="quizBox">
+    <div class="quiz-top"><span class="quiz-tag" id="quizCount">PERTANYAAN 1 DARI 5</span><strong id="scoreLabel">⭐ 0 poin</strong></div>
+    <div class="quiz-progress"><span id="progressBar"></span></div>
+    <div id="quizContent">
+      <p class="question" id="questionText">Bagian mobil yang membantu mobil bergerak adalah ...</p>
+      <div class="answers" id="answerList"></div>
+      <div class="quiz-feedback" id="feedback" aria-live="polite"></div>
+      <button class="btn quiz-next" id="nextBtn">Lanjut ➜</button>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer"><div style="font-size:28px">🚗 💨 🌈</div><strong>RODA CERIA — Mobil Sahabatku!</strong><p>Belajar mengenal mobil dengan cara yang menyenangkan.</p></footer>
+<button class="backtop" id="backTop" aria-label="Kembali ke atas">↑</button>
+<script>
+  const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  const partDetails={
+    roda:{title:'🛞 Roda',text:'Roda membantu mobil bergerak dan berjalan di jalan.'},
+    lampu:{title:'💡 Lampu',text:'Lampu membantu pengemudi melihat saat gelap dan membuat mobil terlihat oleh pengguna jalan lain.'},
+    kaca:{title:'🪟 Kaca',text:'Kaca depan membantu pengemudi melihat keadaan jalan di depan.'},
+    setir:{title:'⭕ Setir',text:'Setir digunakan pengemudi untuk mengarahkan mobil ke kiri atau ke kanan.'}
+  };
+  document.querySelectorAll('.part-btn').forEach(btn=>btn.addEventListener('click',()=>{
+    document.querySelectorAll('.part-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');const d=partDetails[btn.dataset.part];
+    document.getElementById('partInfo').innerHTML='<strong>'+d.title+'</strong>'+d.text;
+  }));
+
+  const questions=[
+    {q:'Bagian mobil yang membantu mobil bergerak adalah ...',a:['Roda','Kaca','Kursi','Pintu'],correct:0,why:'Benar! Roda berputar sehingga mobil dapat bergerak.'},
+    {q:'Apa yang harus dipakai penumpang saat berada di mobil?',a:['Topi pesta','Sabuk pengaman','Kacamata renang','Sepatu roda'],correct:1,why:'Hebat! Sabuk pengaman membantu melindungi penumpang.'},
+    {q:'Mobil yang memiliki bagian belakang terbuka untuk membawa barang disebut ...',a:['Sedan','Mobil balap','Pikap','Bus'],correct:2,why:'Betul! Mobil pikap memiliki bak terbuka untuk mengangkut barang.'},
+    {q:'Bagian mobil yang digunakan untuk mengarahkan mobil adalah ...',a:['Lampu','Setir','Roda cadangan','Klakson'],correct:1,why:'Tepat sekali! Pengemudi menggunakan setir untuk mengarahkan mobil.'},
+    {q:'Saat lampu lalu lintas berwarna merah, kendaraan harus ...',a:['Berhenti','Mempercepat laju','Berbelok bebas','Membunyikan musik'],correct:0,why:'Benar! Lampu merah berarti kendaraan harus berhenti.'}
+  ];
+  let current=0,score=0,answered=false;
+  const qText=document.getElementById('questionText'),answerList=document.getElementById('answerList'),feedback=document.getElementById('feedback'),nextBtn=document.getElementById('nextBtn');
+  function renderQuestion(){
+    answered=false;const q=questions[current];document.getElementById('quizCount').textContent=`PERTANYAAN ${current+1} DARI ${questions.length}`;
+    document.getElementById('scoreLabel').textContent=`⭐ ${score} poin`;document.getElementById('progressBar').style.width=`${current/questions.length*100}%`;
+    qText.textContent=q.q;feedback.textContent='';nextBtn.style.display='none';answerList.innerHTML='';
+    q.a.forEach((answer,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'. '+answer;b.addEventListener('click',()=>chooseAnswer(i,b));answerList.appendChild(b)});
+  }
+  function chooseAnswer(index,button){if(answered)return;answered=true;const q=questions[current];const buttons=[...answerList.children];buttons.forEach(b=>b.disabled=true);
+    if(index===q.correct){score+=20;button.classList.add('correct');feedback.textContent='🎉 '+q.why}else{button.classList.add('wrong');buttons[q.correct].classList.add('correct');feedback.textContent='😊 Belum tepat. '+q.why}
+    document.getElementById('scoreLabel').textContent=`⭐ ${score} poin`;document.getElementById('progressBar').style.width=`${(current+1)/questions.length*100}%`;
+    nextBtn.textContent=current===questions.length-1?'Lihat Hasil ✨':'Pertanyaan Berikutnya ➜';nextBtn.style.display='inline-flex';
+  }
+  nextBtn.addEventListener('click',()=>{if(current<questions.length-1){current++;renderQuestion()}else showResult()});
+  function showResult(){const box=document.getElementById('quizContent');let message=score===100?'Luar biasa! Kamu jago mengenal mobil!':score>=60?'Bagus sekali! Terus semangat belajar!':'Terima kasih sudah mencoba! Yuk, baca materinya lagi dan coba sekali lagi.';
+    document.getElementById('quizCount').textContent='KUIS SELESAI';document.getElementById('progressBar').style.width='100%';box.innerHTML=`<div class="quiz-result"><div class="big">${score===100?'🏆':score>=60?'🌟':'🚗'}</div><h3>Skormu ${score} dari 100!</h3><p>${message}</p><button class="btn" id="retryBtn">Main Lagi ↻</button></div>`;
+    document.getElementById('retryBtn').addEventListener('click',()=>{current=0;score=0;document.getElementById('quizContent').innerHTML='<p class="question" id="questionText"></p><div class="answers" id="answerList"></div><div class="quiz-feedback" id="feedback" aria-live="polite"></div><button class="btn quiz-next" id="nextBtn">Lanjut ➜</button>';location.hash='kuis';location.reload()});
+  }
+  renderQuestion();
+  const backTop=document.getElementById('backTop');window.addEventListener('scroll',()=>{backTop.style.display=window.scrollY>450?'block':'none'});backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+</script>
+</body>
+</html>
